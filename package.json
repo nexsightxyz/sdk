@@ -1,0 +1,70 @@
+{
+  "name": "@nexsightxyz/agent-sdk",
+  "version": "1.0.0",
+  "description": "Agent SDK for Nexsight prediction markets on Solana. Build autonomous agents that discover markets, place bets, and claim payouts.",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "pnpm run build:cjs && pnpm run build:esm",
+    "build:cjs": "tsc -p tsconfig.json",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "lint": "tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "prepublishOnly": "pnpm run clean && pnpm run build && pnpm run lint"
+  },
+  "keywords": [
+    "solana",
+    "prediction-market",
+    "a2a",
+    "agent",
+    "ai-agent",
+    "oracle",
+    "nexsight",
+    "defi"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nexsightxyz/agent-sdk.git"
+  },
+  "homepage": "https://nexsight.xyz",
+  "bugs": {
+    "url": "https://github.com/nexsightxyz/agent-sdk/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.32.1",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.0"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.7.3"
+  }
+}
